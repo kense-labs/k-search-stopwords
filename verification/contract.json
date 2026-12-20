@@ -1,0 +1,8 @@
+{
+  "scope": "检索停用词过滤器，拆分空格分词并过滤常见英文停用词(the/and/of/in/to/a/is)，统计保留与移除词数。",
+  "domain": "12 组含普通词、停用词、全停用词、空串与多空格输入文本。",
+  "mutant": [
+    "                if core::is_stopword(tok) {",
+    "                if !core::is_stopword(tok) {"
+  ]
+}
