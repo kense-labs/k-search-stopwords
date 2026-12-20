@@ -1,7 +1,7 @@
 namespace search_stopwords;
 
 import std;
-import .internal.core;
+import .internal.search_stopwords_core;
 
 struct FilterReport {
     ok:      bool = false,
@@ -26,7 +26,7 @@ fn remove_words(text: const u8[:], out: u8[>..]&) -> FilterReport {
         if i == text.len || text[i] == 32 {
             if i > start {
                 let tok = text[start..i];
-                if core::is_stopword(tok) {
+                if search_stopwords_core::is_stopword(tok) {
                     removed += 1;
                 } else {
                     if kept > 0 { out.push(32); }
