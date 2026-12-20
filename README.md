@@ -1,6 +1,6 @@
 # k-search-stopwords
 
-K0709 · 停用词处理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0709 · 停用词处理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 检索停用词过滤器，拆分空格分词并过滤常见英文停用词(the/and/of/in/to/a/is)，统计保留与移除词数。
 
@@ -11,7 +11,7 @@ K0709 · 停用词处理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import search_stopwords;`：
 
 ```sh
-k add kense-labs/k-search-stopwords --version "^0.1.0"
+k add kense-labs/k-search-stopwords --version "^0.1.1"
 k lock
 k audit
 ```

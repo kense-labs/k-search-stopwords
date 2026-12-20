@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `a9234011fd1de6695267361593b4991975b2fd43`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d9bb3cada6baee87643208e9c2826dd0b5fe1123`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为检索停用词过滤器，拆分空格分词并过滤常见英文停用词(the/and/of/in/to/a/is)，统计保留与移除词数。
 - [独立判据及枚举](model.k) 生成 10 个观察值，期望为真的有 9 个，为假的有 1 个。
 - 输入边界为12 组含普通词、停用词、全停用词、空串与多空格输入文本。
-- 契约文件 SHA-256 为 `405be1cf2140cfaf4b4e9bfcd6bdb23aabb812c632e33877886cbc01b510a09c`。
+- 契约文件 SHA-256 为 `d4e07c5b025169f612bc1198713bd529d1fd49876194daf38220dc127d7c5c5a`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `                if core::is_stopword(tok) {` 改为 `                if !core::is_stopword(tok) {` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `                if search_stopwords_core::is_stopword(tok) {` 改为 `                if !search_stopwords_core::is_stopword(tok) {` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
