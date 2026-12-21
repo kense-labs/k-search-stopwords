@@ -10,12 +10,12 @@ struct FilterReport {
     removed: i64  = 0,
 }
 
-fn stopwords_diagnostic(rc: i64) -> const u8[:] {
+inline fn stopwords_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty input text";
 }
 
-fn remove_words(text: const u8[:], out: u8[>..]&) -> FilterReport {
+inline fn remove_words(text: const u8[:], out: u8[>..]&) -> FilterReport {
     if text.len == 0 {
         return FilterReport { ok: false, rc: 1, kept: 0, removed: 0 };
     }
